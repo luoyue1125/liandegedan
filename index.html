@@ -6,24 +6,21 @@
   <title>怜的专属歌单</title>
   <style>
     :root {
-      --bg-overlay: rgba(10, 12, 16, 0.58);
-      --glass: rgba(255, 255, 255, 0.14);
-      --glass-strong: rgba(255, 255, 255, 0.22);
-      --border: rgba(255, 255, 255, 0.26);
-      --text: #f6f7f9;
-      --muted: rgba(246, 247, 249, 0.72);
-      --accent: #dce2ea;
-      --btn-dark: rgba(18, 20, 26, 0.78);
+      --bg-overlay: rgba(8, 10, 14, 0.62);
+      --glass: rgba(255, 255, 255, 0.13);
+      --glass-strong: rgba(255, 255, 255, 0.24);
+      --border: rgba(255, 255, 255, 0.25);
+      --text: #f5f6f8;
+      --muted: rgba(245, 246, 248, 0.72);
     }
 
     * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+
     body {
-      margin: 0;
-      min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       color: var(--text);
-      background: #111 url("./bg.jpg") center / cover fixed no-repeat;
-      position: relative;
+      background: #0d0f14 url("./bg.jpg") center / cover fixed no-repeat;
     }
 
     body::before {
@@ -31,17 +28,17 @@
       position: fixed;
       inset: 0;
       background: var(--bg-overlay);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       z-index: 0;
     }
 
     .wrap {
       position: relative;
       z-index: 1;
-      max-width: 1080px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 28px 18px 60px;
+      padding: 26px 18px 64px;
     }
 
     .glass {
@@ -50,14 +47,25 @@
       border-radius: 20px;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     }
 
-    /* 顶部栏 */
     .topbar {
       display: flex;
-      justify-content: flex-end;
-      margin-bottom: 12px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--muted);
     }
 
     .btn {
@@ -68,61 +76,69 @@
       border-radius: 999px;
       cursor: pointer;
       font-size: 13px;
-      transition: .2s;
+      transition: 0.18s ease;
     }
-    .btn:hover { background: rgba(255,255,255,0.32); }
+    .btn:hover { background: rgba(255, 255, 255, 0.34); }
     .btn.primary {
       background: #ffffff;
-      color: #111;
+      color: #111318;
       border: none;
       font-weight: 600;
     }
+    .btn.danger {
+      background: rgba(255, 95, 110, 0.24);
+      border-color: rgba(255, 120, 135, 0.45);
+    }
 
-    /* 头部信息 */
     .hero {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
       padding: 24px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
+
     .avatar {
-      width: 92px;
-      height: 92px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid rgba(255,255,255,0.75);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      background: #1a1d24;
     }
-    .hero-info .eyebrow {
+
+    .eyebrow {
       font-size: 11px;
       letter-spacing: 0.18em;
       color: var(--muted);
       margin-bottom: 6px;
     }
-    .hero-info h1 {
+
+    h1 {
       margin: 0 0 6px;
       font-size: 28px;
-      letter-spacing: 0.04em;
+      font-weight: 700;
     }
-    .hero-info .stats {
+
+    .stats {
       font-size: 13px;
       color: var(--muted);
       margin-bottom: 8px;
     }
-    .hero-info .bio {
+
+    .bio {
       margin: 0;
       font-size: 14px;
-      color: #eef1f5;
+      color: #f0f2f5;
     }
 
-    /* 三栏快捷卡片 */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     @media (max-width: 860px) {
       .grid-3 { grid-template-columns: 1fr; }
@@ -130,203 +146,200 @@
 
     .card { padding: 18px; }
     .card-title {
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin: 0 0 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
     }
 
-    /* 留言板 */
     .msg-list {
-      max-height: 150px;
+      max-height: 156px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 12px;
-      padding-right: 4px;
+      margin-bottom: 10px;
     }
+
     .msg-item {
-      background: rgba(0, 0, 0, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
       padding: 8px 10px;
       font-size: 13px;
       line-height: 1.45;
     }
-    .msg-item .author {
-      font-weight: 600;
-      margin-right: 6px;
-      color: #fff;
-    }
-    .msg-form {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+
+    .msg-author { font-weight: 600; color: #fff; margin-right: 4px; }
+
     .row { display: flex; gap: 8px; }
-    input, select, textarea {
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+
+    input, select {
       width: 100%;
-      background: rgba(0, 0, 0, 0.26);
-      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: var(--text);
-      border-radius: 10px;
-      padding: 9px 11px;
+      border-radius: 11px;
+      padding: 9px 12px;
       font-size: 13px;
       outline: none;
     }
-    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.52); }
+    input::placeholder { color: rgba(255, 255, 255, 0.5); }
 
-    /* 每日推荐 */
     .rec-item {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 8px 10px;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
       border-radius: 12px;
-      background: rgba(0,0,0,0.2);
+      background: rgba(0, 0, 0, 0.26);
       margin-bottom: 8px;
       font-size: 13px;
     }
     .rec-item:last-child { margin-bottom: 0; }
-    .rec-sub { font-size: 12px; color: var(--muted); }
+    .muted { color: var(--muted); font-size: 12px; }
 
-    /* 点歌机 */
     .jukebox {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      min-height: 120px;
+      gap: 14px;
+      min-height: 126px;
     }
-    .jukebox-info .song-name {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .jukebox-info .song-meta {
-      font-size: 13px;
-      color: var(--muted);
-    }
+
+    .pick-title { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+
     .play-btn {
-      width: 64px;
-      height: 64px;
+      width: 66px;
+      height: 66px;
       flex-shrink: 0;
       border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.65);
-      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.22);
       color: #fff;
-      font-size: 20px;
+      font-size: 22px;
       cursor: pointer;
-      transition: .2s;
+      transition: 0.2s ease;
     }
-    .play-btn:hover { transform: scale(1.06); background: rgba(255,255,255,0.34); }
+    .play-btn:hover { transform: scale(1.06); background: rgba(255, 255, 255, 0.36); }
 
-    /* 筛选与搜索 */
-    .filter-box { padding: 18px; margin-bottom: 18px; }
+    .panel { padding: 18px; margin-bottom: 16px; }
+
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
+
     .tag {
       font-size: 12px;
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.24);
-      background: rgba(0,0,0,0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(0, 0, 0, 0.25);
       color: var(--text);
       cursor: pointer;
     }
     .tag.active {
-      background: #fff;
-      color: #111;
-      border-color: #fff;
+      background: #ffffff;
+      color: #111318;
+      border-color: #ffffff;
       font-weight: 600;
     }
 
-    /* 歌曲列表 */
-    .list-box { padding: 18px; }
     .list-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
       gap: 10px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
+
     .song-row {
       display: grid;
-      grid-template-columns: 34px 1fr auto;
+      grid-template-columns: 36px 1fr auto;
       align-items: center;
       gap: 12px;
       padding: 12px 14px;
       border-radius: 14px;
-      background: rgba(0,0,0,0.2);
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       margin-bottom: 8px;
-      border: 1px solid rgba(255,255,255,0.08);
     }
-    .song-idx { font-size: 13px; color: var(--muted); text-align: center; }
-    .song-main .title { font-weight: 600; font-size: 15px; }
-    .song-main .artist { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .song-idx { text-align: center; color: var(--muted); font-size: 13px; }
+    .song-title { font-weight: 600; font-size: 15px; }
     .pill {
       font-size: 12px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      white-space: nowrap;
     }
 
-    /* 管理弹窗 */
     .modal-mask {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.65);
+      background: rgba(0, 0, 0, 0.68);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 99;
       padding: 16px;
+      z-index: 100;
     }
     .modal-mask.show { display: flex; }
+
     .modal {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       max-height: 86vh;
       overflow-y: auto;
-      padding: 22px;
-      background: rgba(24, 26, 32, 0.92);
-      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(20, 23, 30, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 20px;
+      padding: 22px;
     }
+
     .toast {
       position: fixed;
-      bottom: 24px;
       left: 50%;
+      bottom: 24px;
       transform: translateX(-50%);
-      background: rgba(15,17,22,0.9);
+      background: rgba(12, 14, 19, 0.92);
       color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
-      display: none;
-      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 150;
     }
-    .toast.show { display: block; }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="topbar">
+      <span class="status-pill" id="dbStatus">正在连接数据库...</span>
       <button class="btn" id="openAdmin">管理</button>
     </div>
 
     <header class="hero glass">
       <img src="./avatar.jpg" alt="怜的头像" class="avatar" />
-      <div class="hero-info">
+      <div>
         <div class="eyebrow">PRIVATE PLAYLIST</div>
         <h1>怜的专属歌单</h1>
         <div class="stats" id="stats">0 首 · 0 种曲风 · 0 位歌手</div>
@@ -335,49 +348,53 @@
     </header>
 
     <section class="grid-3">
-      <!-- 留言板 -->
       <div class="card glass">
-        <div class="card-title"><span>留言板</span><span id="msgCount">0 条</span></div>
+        <div class="card-title">
+          <span>留言板</span>
+          <span id="msgCount">0 条</span>
+        </div>
         <div class="msg-list" id="msgList"></div>
-        <div class="msg-form">
-          <input id="msgNick" placeholder="昵称（选填）" />
+        <div class="stack">
+          <input id="msgNick" placeholder="昵称（选填）" maxlength="20" />
           <div class="row">
-            <input id="msgText" placeholder="说点什么..." />
+            <input id="msgText" placeholder="说点什么..." maxlength="160" />
             <button class="btn primary" id="sendMsg" style="white-space:nowrap;">发送</button>
           </div>
         </div>
       </div>
 
-      <!-- 每日推荐 -->
       <div class="card glass">
-        <div class="card-title"><span>每日推荐</span><span>TODAY</span></div>
+        <div class="card-title">
+          <span>每日推荐</span>
+          <span>TODAY</span>
+        </div>
         <div id="dailyRec"></div>
       </div>
 
-      <!-- 点歌机 -->
       <div class="card glass">
-        <div class="card-title"><span>NOW PLAYING</span><span>随机抽歌</span></div>
+        <div class="card-title">
+          <span>NOW PLAYING</span>
+          <span>随机抽歌</span>
+        </div>
         <div class="jukebox">
-          <div class="jukebox-info">
-            <div class="song-name" id="pickTitle">点右侧按钮抽一首</div>
-            <div class="song-meta" id="pickMeta">等待你的宇宙发出信号</div>
+          <div>
+            <div class="pick-title" id="pickTitle">点右侧按钮抽一首</div>
+            <div class="muted" id="pickMeta">等待你的宇宙发出信号</div>
           </div>
           <button class="play-btn" id="pickBtn" title="随机抽歌">↻</button>
         </div>
       </div>
     </section>
 
-    <!-- 筛选与搜索 -->
-    <section class="filter-box glass">
+    <section class="panel glass">
       <div class="tags" id="genreTags"></div>
       <div class="tags" id="artistTags"></div>
       <input id="searchInput" placeholder="搜索歌名、歌手或曲风..." />
     </section>
 
-    <!-- 歌曲列表 -->
-    <section class="list-box glass">
+    <section class="panel glass">
       <div class="list-head">
-        <div style="font-weight:600;">全部歌单</div>
+        <strong>全部歌单</strong>
         <div class="row" style="width:auto;">
           <button class="btn" id="sortAlpha">按字母</button>
           <button class="btn" id="shuffleBtn">换一批</button>
@@ -387,31 +404,35 @@
     </section>
   </div>
 
-  <!-- 管理后台弹窗 -->
   <div class="modal-mask" id="adminModal">
     <div class="modal">
       <div class="list-head">
-        <h3 style="margin:0;">后台管理</h3>
+        <h3 style="margin:0;">歌单与留言管理</h3>
         <button class="btn" id="closeAdmin">关闭</button>
       </div>
+
       <div id="adminLogin">
-        <p style="font-size:13px;color:var(--muted);">请输入管理密码：</p>
+        <p class="muted" style="margin-top:0;">输入管理密码后可添加/删除歌曲、删除留言：</p>
         <div class="row">
-          <input type="password" id="adminPwd" placeholder="输入密码" />
-          <button class="btn primary" id="loginBtn">进入</button>
+          <input type="password" id="adminPwd" placeholder="输入管理密码" />
+          <button class="btn primary" id="loginBtn">解锁</button>
         </div>
       </div>
+
       <div id="adminPanel" style="display:none;">
-        <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">新增歌曲</p>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+        <div class="stack" style="margin-bottom:16px;">
+          <strong>新增歌曲</strong>
           <input id="newTitle" placeholder="歌名" />
           <input id="newArtist" placeholder="歌手" />
-          <input id="newGenre" placeholder="曲风（如：抒情 / 日语 / 欧美）" />
+          <input id="newGenre" placeholder="曲风（如：抒情 / 日语 / 爵士流行）" />
           <button class="btn primary" id="addSongBtn">添加到歌单</button>
         </div>
-        <hr style="border-color:rgba(255,255,255,0.14);margin:14px 0;" />
-        <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">删除歌曲</p>
-        <div id="adminSongs" style="max-height:180px;overflow-y:auto;"></div>
+
+        <strong>现有歌曲</strong>
+        <div id="adminSongs" style="margin:8px 0 16px;"></div>
+
+        <strong>现有留言</strong>
+        <div id="adminMsgs" style="margin-top:8px;"></div>
       </div>
     </div>
   </div>
@@ -419,90 +440,92 @@
   <div class="toast" id="toast"></div>
 
   <script type="module">
-    // 1) 在这里填入你的 Firebase 配置（不填时会自动降级为浏览器本地测试模式）
-    const FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
-    };
-
-    // 2) 后台管理密码（建议改成你自己的）
-    const ADMIN_PASSWORD = "lian";
-
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getFirestore, collection, addDoc, deleteDoc, doc,
       onSnapshot, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const useFirebase = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
-    let db = null;
-    if (useFirebase) {
-      const app = initializeApp(FIREBASE_CONFIG);
-      db = getFirestore(app);
-    }
-
-    const DEFAULT_SONGS = [
-      { id: "1", title: "From the Start", artist: "Laufey", genre: "爵士流行" },
-      { id: "2", title: "Love Story", artist: "Taylor Swift", genre: "流行" },
-      { id: "3", title: "喜欢", artist: "张悬", genre: "民谣" },
-      { id: "4", title: "We Don't Talk Anymore", artist: "Charlie Puth", genre: "流行" }
-    ];
-
-    let songs = JSON.parse(localStorage.getItem("lian_songs") || "null") || DEFAULT_SONGS;
-    let messages = JSON.parse(localStorage.getItem("lian_msgs") || "[]");
-    let activeGenre = "";
-    let activeArtist = "";
-
-    const $ = (id) => document.getElementById(id);
-    const toast = (txt) => {
-      const el = $("toast");
-      el.textContent = txt;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2000);
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDzD3GOHfS06Mhrpp59eZ6Z5ZKS70eR9CQ",
+      authDomain: "lian-0329.firebaseapp.com",
+      projectId: "lian-0329",
+      storageBucket: "lian-0329.firebasestorage.app",
+      messagingSenderId: "486353080015",
+      appId: "1:486353080015:web:5a6c370242985ba38ef1ba",
+      measurementId: "G-P1HZBKV902"
     };
 
-    function saveLocal() {
-      localStorage.setItem("lian_songs", JSON.stringify(songs));
-      localStorage.setItem("lian_msgs", JSON.stringify(messages));
+    // 后台管理密码（改完记得顺手换掉）
+    const ADMIN_PASSWORD = "lian";
+
+    const FALLBACK_SONGS = [
+      { id: "f1", title: "From the Start", artist: "Laufey", genre: "爵士流行" },
+      { id: "f2", title: "Love Story", artist: "Taylor Swift", genre: "流行" },
+      { id: "f3", title: "喜欢", artist: "张悬", genre: "民谣" }
+    ];
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = getFirestore(app);
+
+    let songs = [...FALLBACK_SONGS];
+    let messages = [];
+    let activeGenre = "";
+    let activeArtist = "";
+    let isAdmin = false;
+    let dbReady = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
-    function renderAll() {
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function render() {
       const genres = [...new Set(songs.map(s => s.genre).filter(Boolean))];
       const artists = [...new Set(songs.map(s => s.artist).filter(Boolean))];
       $("stats").textContent = `${songs.length} 首 · ${genres.length} 种曲风 · ${artists.length} 位歌手`;
 
-      // 每日推荐（固定取前 3 首）
       $("dailyRec").innerHTML = songs.slice(0, 3).map(s => `
         <div class="rec-item">
           <div>
-            <div style="font-weight:600;">${s.title}</div>
-            <div class="rec-sub">${s.artist}</div>
+            <div style="font-weight:600;">${escapeHtml(s.title)}</div>
+            <div class="muted">${escapeHtml(s.artist)}</div>
           </div>
-          <span class="pill">${s.genre || "其他"}</span>
+          <span class="pill">${escapeHtml(s.genre || "其他")}</span>
         </div>
-      `).join("") || `<div class="rec-sub">还没有歌曲，去右上角管理添加吧</div>`;
+      `).join("") || `<div class="muted">还没有歌曲</div>`;
 
-      // 曲风标签
-      $("genreTags").innerHTML = [`<span class="tag ${!activeGenre ? "active":""}" data-g="">全部曲风</span>`]
-        .concat(genres.map(g => `<span class="tag ${activeGenre===g?"active":""}" data-g="${g}">${g}</span>`))
-        .join("");
-      $("genreTags").querySelectorAll(".tag").forEach(el => {
-        el.onclick = () => { activeGenre = el.dataset.g; renderAll(); };
+      const genreList = ["", ...genres];
+      $("genreTags").innerHTML = genreList.map(g => `
+        <button class="tag ${activeGenre === g ? "active" : ""}" data-genre="${escapeHtml(g)}">
+          ${g ? escapeHtml(g) : "全部曲风"}
+        </button>
+      `).join("");
+      $("genreTags").querySelectorAll(".tag").forEach(btn => {
+        btn.onclick = () => { activeGenre = btn.dataset.genre; render(); };
       });
 
-      // 歌手标签
-      $("artistTags").innerHTML = [`<span class="tag ${!activeArtist ? "active":""}" data-a="">全部歌手</span>`]
-        .concat(artists.slice(0, 12).map(a => `<span class="tag ${activeArtist===a?"active":""}" data-a="${a}">${a}</span>`))
-        .join("");
-      $("artistTags").querySelectorAll(".tag").forEach(el => {
-        el.onclick = () => { activeArtist = el.dataset.a; renderAll(); };
+      const artistList = ["", ...artists.slice(0, 14)];
+      $("artistTags").innerHTML = artistList.map(a => `
+        <button class="tag ${activeArtist === a ? "active" : ""}" data-artist="${escapeHtml(a)}">
+          ${a ? escapeHtml(a) : "全部歌手"}
+        </button>
+      `).join("");
+      $("artistTags").querySelectorAll(".tag").forEach(btn => {
+        btn.onclick = () => { activeArtist = btn.dataset.artist; render(); };
       });
 
-      // 过滤列表
       const kw = $("searchInput").value.trim().toLowerCase();
       const filtered = songs.filter(s =>
         (!activeGenre || s.genre === activeGenre) &&
@@ -513,52 +536,72 @@
       $("songList").innerHTML = filtered.map((s, i) => `
         <div class="song-row">
           <div class="song-idx">${i + 1}</div>
-          <div class="song-main">
-            <div class="title">${s.title}</div>
-            <div class="artist">${s.artist}</div>
+          <div>
+            <div class="song-title">${escapeHtml(s.title)}</div>
+            <div class="muted">${escapeHtml(s.artist)}</div>
           </div>
-          <span class="pill">${s.genre || "其他"}</span>
+          <span class="pill">${escapeHtml(s.genre || "其他")}</span>
         </div>
-      `).join("") || `<div class="rec-sub" style="padding:12px;">没有符合条件的歌曲</div>`;
+      `).join("") || `<div class="muted" style="padding:10px;">没有符合条件的歌曲</div>`;
 
-      // 留言
       $("msgCount").textContent = `${messages.length} 条`;
       $("msgList").innerHTML = messages.map(m => `
-        <div class="msg-item"><span class="author">${m.nick || "匿名"}:</span>${m.text}</div>
-      `).join("") || `<div class="rec-sub">还没有留言，来留第一条吧~</div>`;
-
-      // 后台删除列表
-      $("adminSongs").innerHTML = songs.map(s => `
-        <div class="rec-item">
-          <div>${s.title} <span class="rec-sub">- ${s.artist}</span></div>
-          <button class="btn" data-del="${s.id}">删除</button>
+        <div class="msg-item">
+          <div><span class="msg-author">${escapeHtml(m.nick || "匿名")}:</span>${escapeHtml(m.text)}</div>
         </div>
-      `).join("");
-      $("adminSongs").querySelectorAll("[data-del]").forEach(btn => {
-        btn.onclick = async () => {
-          const id = btn.dataset.del;
-          if (useFirebase) {
-            await deleteDoc(doc(db, "songs", id));
-          } else {
-            songs = songs.filter(x => x.id !== id);
-            saveLocal();
-            renderAll();
-          }
-          toast("已删除");
-        };
-      });
+      `).join("") || `<div class="muted">还没有留言，来留第一条吧</div>`;
+
+      if (isAdmin) {
+        $("adminSongs").innerHTML = songs.map(s => `
+          <div class="rec-item">
+            <div>${escapeHtml(s.title)} <span class="muted">- ${escapeHtml(s.artist)}</span></div>
+            <button class="btn danger" data-del-song="${s.id}">删除</button>
+          </div>
+        `).join("") || `<div class="muted">暂无歌曲</div>`;
+
+        $("adminSongs").querySelectorAll("[data-del-song]").forEach(btn => {
+          btn.onclick = async () => {
+            try {
+              await deleteDoc(doc(db, "songs", btn.dataset.delSong));
+              showToast("歌曲已删除");
+            } catch (e) {
+              showToast("删除失败，请检查 Firestore 规则");
+            }
+          };
+        });
+
+        $("adminMsgs").innerHTML = messages.map(m => `
+          <div class="rec-item">
+            <div><strong>${escapeHtml(m.nick || "匿名")}</strong>: ${escapeHtml(m.text)}</div>
+            <button class="btn danger" data-del-msg="${m.id}">删除</button>
+          </div>
+        `).join("") || `<div class="muted">暂无留言</div>`;
+
+        $("adminMsgs").querySelectorAll("[data-del-msg]").forEach(btn => {
+          btn.onclick = async () => {
+            try {
+              await deleteDoc(doc(db, "messages", btn.dataset.delMsg));
+              showToast("留言已删除");
+            } catch (e) {
+              showToast("删除失败，请检查 Firestore 规则");
+            }
+          };
+        });
+      }
     }
 
-    // 绑定事件
-    $("searchInput").oninput = renderAll;
+    $("searchInput").oninput = render;
+
     $("sortAlpha").onclick = () => {
-      songs.sort((a, b) => a.title.localeCompare(b.title, "zh-Hans-CN"));
-      renderAll();
+      songs = [...songs].sort((a, b) => a.title.localeCompare(b.title, "zh-Hans-CN"));
+      render();
     };
+
     $("shuffleBtn").onclick = () => {
-      songs.sort(() => Math.random() - 0.5);
-      renderAll();
+      songs = [...songs].sort(() => Math.random() - 0.5);
+      render();
     };
+
     $("pickBtn").onclick = () => {
       if (!songs.length) return;
       const s = songs[Math.floor(Math.random() * songs.length)];
@@ -569,60 +612,83 @@
     $("sendMsg").onclick = async () => {
       const text = $("msgText").value.trim();
       const nick = $("msgNick").value.trim() || "匿名";
-      if (!text) return toast("请先写点什么");
-      if (useFirebase) {
-        await addDoc(collection(db, "messages"), { nick, text, createdAt: serverTimestamp() });
-      } else {
-        messages.unshift({ nick, text });
-        saveLocal();
-        renderAll();
+      if (!text) return showToast("请先写点什么");
+      if (!dbReady) return showToast("数据库未就绪，请先创建 Firestore");
+      try {
+        await addDoc(collection(db, "messages"), {
+          nick,
+          text,
+          createdAt: serverTimestamp()
+        });
+        $("msgText").value = "";
+        showToast("留言已发送");
+      } catch (e) {
+        showToast("发送失败，请检查 Firestore 规则");
       }
-      $("msgText").value = "";
-      toast("留言已发送");
     };
 
-    // 后台弹窗
     $("openAdmin").onclick = () => $("adminModal").classList.add("show");
     $("closeAdmin").onclick = () => $("adminModal").classList.remove("show");
+
     $("loginBtn").onclick = () => {
       if ($("adminPwd").value === ADMIN_PASSWORD) {
+        isAdmin = true;
         $("adminLogin").style.display = "none";
         $("adminPanel").style.display = "block";
+        render();
       } else {
-        toast("密码错误");
+        showToast("密码错误");
       }
     };
+
     $("addSongBtn").onclick = async () => {
       const title = $("newTitle").value.trim();
       const artist = $("newArtist").value.trim() || "未知歌手";
       const genre = $("newGenre").value.trim() || "流行";
-      if (!title) return toast("请填写歌名");
-      if (useFirebase) {
-        await addDoc(collection(db, "songs"), { title, artist, genre, createdAt: serverTimestamp() });
-      } else {
-        songs.unshift({ id: String(Date.now()), title, artist, genre });
-        saveLocal();
-        renderAll();
+      if (!title) return showToast("请填写歌名");
+      if (!dbReady) return showToast("数据库未就绪，请先创建 Firestore");
+      try {
+        await addDoc(collection(db, "songs"), {
+          title,
+          artist,
+          genre,
+          createdAt: serverTimestamp()
+        });
+        $("newTitle").value = "";
+        $("newArtist").value = "";
+        $("newGenre").value = "";
+        showToast("已添加歌曲");
+      } catch (e) {
+        showToast("添加失败，请检查 Firestore 规则");
       }
-      $("newTitle").value = "";
-      $("newArtist").value = "";
-      $("newGenre").value = "";
-      toast("已添加");
     };
 
-    // 实时同步 Firebase
-    if (useFirebase) {
-      onSnapshot(query(collection(db, "songs"), orderBy("createdAt", "desc")), snap => {
+    onSnapshot(
+      query(collection(db, "songs"), orderBy("createdAt", "desc")),
+      (snap) => {
+        dbReady = true;
+        $("dbStatus").textContent = "Firestore 已同步";
         songs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderAll();
-      });
-      onSnapshot(query(collection(db, "messages"), orderBy("createdAt", "desc")), snap => {
-        messages = snap.docs.map(d => d.data());
-        renderAll();
-      });
-    } else {
-      renderAll();
-    }
+        render();
+      },
+      () => {
+        $("dbStatus").textContent = "Firestore 未启用或权限受限（当前为预览数据）";
+        render();
+      }
+    );
+
+    onSnapshot(
+      query(collection(db, "messages"), orderBy("createdAt", "desc")),
+      (snap) => {
+        dbReady = true;
+        $("dbStatus").textContent = "Firestore 已同步";
+        messages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+      },
+      () => {}
+    );
+
+    render();
   </script>
 </body>
 </html>

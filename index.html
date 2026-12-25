@@ -267,14 +267,23 @@
 
     .song-row {
       display: grid;
-      grid-template-columns: 36px 1fr auto;
+      grid-template-columns: 32px 46px 1fr auto;
       align-items: center;
       gap: 12px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       border-radius: 14px;
       background: rgba(0, 0, 0, 0.25);
       border: 1px solid rgba(255, 255, 255, 0.08);
       margin-bottom: 8px;
+    }
+
+    .song-cover {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .song-idx { text-align: center; color: var(--muted); font-size: 13px; }
@@ -425,6 +434,7 @@
           <input id="newTitle" placeholder="歌名" />
           <input id="newArtist" placeholder="歌手" />
           <input id="newGenre" placeholder="曲风（如：抒情 / 日语 / 爵士流行）" />
+          <input id="newCover" placeholder="封面图片链接（选填，不填则用默认头像）" />
           <button class="btn primary" id="addSongBtn">添加到歌单</button>
         </div>
 
@@ -456,13 +466,12 @@
       measurementId: "G-P1HZBKV902"
     };
 
-    // 后台管理密码（改完记得顺手换掉）
     const ADMIN_PASSWORD = "lian";
 
     const FALLBACK_SONGS = [
-      { id: "f1", title: "From the Start", artist: "Laufey", genre: "爵士流行" },
-      { id: "f2", title: "Love Story", artist: "Taylor Swift", genre: "流行" },
-      { id: "f3", title: "喜欢", artist: "张悬", genre: "民谣" }
+      { id: "f1", title: "From the Start", artist: "Laufey", genre: "爵士流行", cover: "" },
+      { id: "f2", title: "Love Story", artist: "Taylor Swift", genre: "流行", cover: "" },
+      { id: "f3", title: "喜欢", artist: "张悬", genre: "民谣", cover: "" }
     ];
 
     const app = initializeApp(FIREBASE_CONFIG);
@@ -536,6 +545,7 @@
       $("songList").innerHTML = filtered.map((s, i) => `
         <div class="song-row">
           <div class="song-idx">${i + 1}</div>
+          <img class="song-cover" src="${escapeHtml(s.cover || "./avatar.jpg")}" alt="" />
           <div>
             <div class="song-title">${escapeHtml(s.title)}</div>
             <div class="muted">${escapeHtml(s.artist)}</div>
@@ -645,6 +655,7 @@
       const title = $("newTitle").value.trim();
       const artist = $("newArtist").value.trim() || "未知歌手";
       const genre = $("newGenre").value.trim() || "流行";
+      const cover = $("newCover").value.trim();
       if (!title) return showToast("请填写歌名");
       if (!dbReady) return showToast("数据库未就绪，请先创建 Firestore");
       try {
@@ -652,11 +663,13 @@
           title,
           artist,
           genre,
+          cover,
           createdAt: serverTimestamp()
         });
         $("newTitle").value = "";
         $("newArtist").value = "";
         $("newGenre").value = "";
+        $("newCover").value = "";
         showToast("已添加歌曲");
       } catch (e) {
         showToast("添加失败，请检查 Firestore 规则");
